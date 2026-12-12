@@ -132,6 +132,10 @@ resource "aws_lb_listener" "http" {
   }
 }
 
+resource "aws_ecr_repository" "web" {
+  name = "ecs-web-demo-tf"
+}
+
 resource "aws_ecs_cluster" "web" {
   name = "ecs-web-demo-tf"
 }
@@ -185,6 +189,10 @@ resource "aws_ecs_service" "web" {
     aws_vpc_security_group_egress_rule.alb_to_task,
     aws_vpc_security_group_egress_rule.task_https,
   ]
+}
+
+output "ecr_repository_url" {
+  value = aws_ecr_repository.web.repository_url
 }
 
 output "cluster_name" {
